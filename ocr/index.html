@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU 없이 문서 OCR · 아침 테크뉴스</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <nav class="nav"><a href="../index.html">← 가이드 모음</a><a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></nav>
+    <h1>GPU 없이 스캔 문서를 글자로 바꾸기</h1>
+    <p class="lede">스캔한 PDF, 영수증 사진, 캡처 화면에서 글자와 표를 뽑아 마크다운으로 저장해요. LlamaIndex가 공개한 LiteParse와 초경량 OCR 모델 OCRia-nano-1을 쓰면 노트북 CPU만으로 충분해요.</p>
+    <span class="kw">댓글 키워드: OCR</span>
+    <ul class="facts"><li>무료</li><li>CPU 한 코어로 페이지당 약 0.4초</li><li>한국어·영어 섞인 문서도 자동 인식</li></ul>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>무엇을 쓰나요</h2>
+    <div class="how">
+      <div><b>LiteParse</b>PDF·이미지·오피스 문서를 읽어 텍스트, 마크다운, JSON으로 바꾸는 명령줄 도구예요. Apache 2.0 오픈소스.</div>
+      <div><b>OCRia-nano-1</b>파라미터 810만 개짜리 OCR 모델이에요. 모델 파일이 60~75MB라 내려받기도 금방이에요.</div>
+      <div><b>한국어</b>줄마다 글자 종류를 스스로 판별해요. 라틴, 한중일(CJK), 아랍어 등을 지원해 언어 설정이 필요 없어요.</div>
+    </div>
+    <div class="warn">OCRia-nano-1 모델은 개인·연구용 라이선스(수정 OpenRAIL)예요. 회사 업무나 서비스에 쓰기 전에는 <a href="https://huggingface.co/llamaindex/OCRia-nano-1">모델 페이지</a>의 라이선스를 확인하세요.</div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h2>LiteParse 설치하기</h2>
+        <p>Node.js가 있으면 npm으로, 파이썬이 편하면 pip로 설치해요. Node.js가 없다면 <a href="https://nodejs.org">nodejs.org</a>에서 LTS 버전을 먼저 설치하세요.</p>
+        <span class="tag">Node.js</span>
+        <div class="cmd"><code>npm i -g @llamaindex/liteparse</code><button type="button">복사</button></div>
+        <span class="tag">파이썬</span>
+        <div class="cmd"><code>pip install liteparse</code><button type="button">복사</button></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h2>OCR 모델 한 번 내려받기</h2>
+        <p>모델은 LiteParse에 들어 있지 않아서 처음 한 번만 받아요. 받고 나면 OCR할 때 이 모델이 기본으로 쓰여요.</p>
+        <div class="cmd"><code>lit models pull ocria-nano</code><button type="button">복사</button></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h2>문서 넣고 글자 뽑기</h2>
+        <p>파일이 있는 폴더에서 실행하세요. 표는 마크다운 표로 바뀌어요.</p>
+        <span class="tag">PDF → 마크다운 파일</span>
+        <div class="cmd"><code>lit parse scan.pdf --format markdown -o scan.md</code><button type="button">복사</button></div>
+        <span class="tag">사진·캡처 (JPG, PNG, WEBP 등)</span>
+        <div class="cmd"><code>lit parse receipt.jpg --format markdown -o receipt.md</code><button type="button">복사</button></div>
+        <span class="tag">원하는 쪽만</span>
+        <div class="cmd"><code>lit parse report.pdf --target-pages "1-5" --format markdown -o report.md</code><button type="button">복사</button></div>
+        <span class="tag">폴더 통째로</span>
+        <div class="cmd"><code>lit batch-parse ./스캔 ./결과</code><button type="button">복사</button></div>
+        <p class="muted">워드·파워포인트·엑셀 파일은 PDF로 바꾼 뒤 읽기 때문에 LibreOffice가 필요해요(맥: <code>brew install --cask libreoffice</code>).</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">4</div>
+      <div>
+        <h2>뽑은 글을 로컬 AI로 요약하기</h2>
+        <p><a href="../local-ai/index.html">로컬 AI 시작 가이드</a>대로 Ollama를 설치했다면, 뽑은 문서를 인터넷에 올리지 않고 바로 요약할 수 있어요(맥·리눅스 터미널).</p>
+        <div class="cmd"><code>ollama run qwen3.5:9b "다음 문서를 세 줄로 요약해 줘: $(cat scan.md)"</code><button type="button">복사</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>막힐 때</h2>
+    <details><summary>글자가 잘 안 읽혀요</summary><p>스캔 해상도를 올려 보세요. <code>--dpi 300</code>을 붙이면 더 촘촘하게 읽어요(기본 250).</p></details>
+    <details><summary>예전 OCR(Tesseract)과 비교하고 싶어요</summary><p><code>--ocr-backend tesseract</code>를 붙이면 그 한 번만 Tesseract로 읽어요.</p></details>
+    <details><summary>lit 명령을 찾을 수 없대요</summary><p>터미널을 새로 열어 보세요. 그래도 안 되면 설치할 때 쓴 방법(npm 또는 pip)으로 다시 설치하세요.</p></details>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <h2>다른 가이드도 있어요</h2>
+    <p><a href="../index.html">가이드 모음 보기</a> · 매일 새 도구는 <a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></p>
+    <p class="muted">2026년 12월 5일 기준. <a href="https://github.com/run-llama/liteparse">LiteParse 저장소</a>와 <a href="https://developers.llamaindex.ai/liteparse/guides/ocria-nano/">OCRia-nano-1 공식 문서</a>에서 확인했어요.</p>
+  </div>
+</footer>
+<script src="../copy.js"></script>
+</body>
+</html>
