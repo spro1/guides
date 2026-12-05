@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>로컬 AI 시작 가이드 · 아침 테크뉴스</title>
+<title>GPU 없이 27B 모델 돌리기 · 아침 테크뉴스</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -15,16 +15,70 @@
 <header class="band top">
   <div class="wrap">
     <nav class="nav"><a href="../index.html">← 가이드 모음</a><a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></nav>
-    <h1>GPU 없이 내 컴퓨터에서 AI 돌리기</h1>
-    <p class="lede">그래픽카드 없는 노트북이나 맥에서도 무료 AI 모델을 내려받아 인터넷 없이 쓸 수 있어요. 내 메모리에 맞는 모델 고르기부터 첫 대화까지, 15분이면 끝나요.</p>
+    <h1>GPU 없이 27B 모델 돌리기</h1>
+    <p class="lede">릴스에서 소개한 openset-llm 설치 가이드예요. 그래픽카드 없이 메모리 8GB, CPU만 있는 컴퓨터에서 270억 파라미터 모델(PrismML Bonsai-2-27B)을 돌려요. 맥을 쓰신다면 아래 "방법 2: Ollama"로 가세요.</p>
     <span class="kw">댓글 키워드: 설치</span>
-    <ul class="facts"><li>무료</li><li>인터넷 없이 동작</li><li>대화 내용이 밖으로 나가지 않음</li></ul>
+    <ul class="facts"><li>무료 · MIT 라이선스</li><li>메모리 8GB부터</li><li>쓰던 코드에 붙는 OpenAI 호환 API</li></ul>
   </div>
 </header>
 
 <section class="band">
   <div class="wrap">
-    <h2>내 메모리가 고를 모델을 정해요</h2>
+    <h2>방법 1: openset-llm (릴스에 나온 그 도구)</h2>
+    <p>가중치를 -1·0·+1 세 값으로만 저장한 모델이라 27B인데도 파일이 6GB 안팎이에요. 대신 돌아가는 환경이 정해져 있어요.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>항목</th><th>필요한 것</th></tr></thead>
+        <tbody>
+          <tr><td data-l="항목">운영체제</td><td data-l="필요한 것">리눅스(우분투 22.04, 데비안 12 이상) 또는 윈도우 WSL2. 맥은 지원하지 않아요.</td></tr>
+          <tr><td data-l="항목">CPU</td><td data-l="필요한 것">x86-64. 릴스의 초당 17~20토큰은 AVX-512 CPU(인텔 제온 Ice Lake 이후, AMD Zen 4 이후) 기준이고, 일반 노트북(AVX2)도 돌지만 더 느려요.</td></tr>
+          <tr><td data-l="항목">메모리</td><td data-l="필요한 것">최소 8GB, 16GB면 넉넉해요.</td></tr>
+          <tr><td data-l="항목">저장 공간</td><td data-l="필요한 것">설치 중 약 15GB, 설치 후 약 6.2GB</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h2>윈도우라면 WSL2 먼저</h2>
+        <p>리눅스를 쓰고 있다면 건너뛰세요. 윈도우에서는 PowerShell을 관리자 권한으로 열고 아래를 실행한 뒤 재부팅하면 우분투가 설치돼요.</p>
+        <div class="cmd"><code>wsl --install</code><button type="button">복사</button></div>
+        <p class="muted">WSL2는 기본으로 메모리의 절반만 써요. 메모리가 16GB라면 윈도우 사용자 폴더의 <code>.wslconfig</code> 파일에 <code>[wsl2]</code>, <code>memory=10GB</code> 두 줄을 넣고 <code>wsl --shutdown</code>으로 다시 켜세요.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h2>한 줄로 설치하고 실행</h2>
+        <p>우분투(또는 리눅스) 터미널에서 실행하세요. 처음 실행할 때 모델 약 7.3GB를 자동으로 받아요.</p>
+        <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/opensetlabs/openset-llm/main/get.sh | bash</code><button type="button">복사</button></div>
+        <div class="cmd"><code>openset-llm</code><button type="button">복사</button></div>
+        <p class="muted">릴스에 나온 방식(저장소를 받아 <code>./start</code>)으로 하려면 <code>sudo apt install -y build-essential cmake git</code> 후 <code>git clone https://github.com/opensetlabs/openset-llm && cd openset-llm</code>, <code>./start</code> 순서로 실행하세요. 내 컴퓨터가 되는지 먼저 보려면 저장소 안에서 <code>./install.sh --check</code>.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h2>브라우저에서 대화하기</h2>
+        <p>서버가 켜지면 브라우저에서 아래 주소를 여세요. 켤 때마다 20~45초쯤 준비 시간이 있고, 첫 답은 몇 초 걸려요.</p>
+        <div class="cmd"><code>http://127.0.0.1:8080</code><button type="button">복사</button></div>
+        <p>쓰던 프로그램에 붙이려면 OpenAI API 주소를 <code>http://127.0.0.1:8080/v1</code>로 바꾸면 돼요. 토큰 요금이 없어요.</p>
+        <div class="cmd"><code>curl http://127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/json' -d '{"messages":[{"role":"user","content":"안녕! 자기소개 해 줘"}]}'</code><button type="button">복사</button></div>
+        <p class="muted">끌 때는 터미널에서 Ctrl+C. 기본 문맥 길이는 4,096토큰이라 아주 긴 문서는 나눠서 넣으세요. WSL2에서는 저장소를 /mnt/c가 아닌 리눅스 홈 폴더에 두어야 빨라요.</p>
+      </div>
+    </div>
+    <p class="muted">출처: <a href="https://github.com/opensetlabs/openset-llm">opensetlabs/openset-llm</a> 공식 저장소 (코드 MIT, 모델 가중치 Apache 2.0)</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>방법 2: Ollama (맥·윈도우에서 바로)</h2>
+    <p>맥을 쓰거나 WSL2 설정이 번거롭다면 Ollama가 가장 쉬워요. 대신 모델을 고를 때 내 메모리 크기를 봐야 해요.</p>
+    <h3>내 메모리가 고를 모델을 정해요</h3>
     <p>GPU가 없으면 모델이 일반 메모리(RAM)에 올라가요. 그래서 기준은 하나예요. <b>모델 크기 + 운영체제와 다른 앱이 쓸 몫(약 4~6GB)</b>이 내 메모리 안에 들어가야 해요.</p>
     <div class="ruler" id="ruler" aria-label="메모리 크기별로 들어가는 모델"></div>
     <div class="legend"><span><i style="background:var(--os)"></i>운영체제·다른 앱 몫</span><span><i style="background:var(--green)"></i>추천 모델이 차지하는 크기</span></div>
