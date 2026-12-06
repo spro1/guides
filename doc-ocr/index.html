@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서류 사진을 표로, GPU 없이 GLM-OCR · 아침 테크뉴스</title>
+<meta name="description" content="종이 서류·영수증 사진을 내 컴퓨터에서 글자와 표로 바꾸고 엑셀에 붙이는 방법. Ollama + GLM-OCR.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="아침 테크뉴스 가이드">
+<meta property="og:title" content="서류 사진을 표로, GPU 없이 GLM-OCR">
+<meta property="og:description" content="종이 서류·영수증 사진을 내 컴퓨터에서 글자와 표로 바꾸고 엑셀에 붙이는 방법. Ollama + GLM-OCR.">
+<meta property="og:url" content="https://guides.morningtech.dev/doc-ocr/">
+<meta property="og:image" content="https://guides.morningtech.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://guides.morningtech.dev/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>.cmd.p code{white-space:pre-wrap;font:500 15px/1.6 "Noto Sans KR",sans-serif}.pl{margin:22px 0 4px;font-weight:700}</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <nav class="nav"><a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></nav>
+    <h1>서류 사진을 표로, GPU 없이 GLM-OCR</h1>
+    <p class="lede">GLM-OCR은 9억 매개변수짜리 문서 전용 모델이에요. 내려받기 2.7GB라 그래픽카드 없는 노트북에서도 돌아가요.</p>
+    <ul class="facts"><li>GPU 없이</li><li>2.7GB</li><li>내 컴퓨터에서</li></ul>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>준비</h2>
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h2>Ollama 설치</h2>
+        <p><a href="https://ollama.com/download">ollama.com/download</a>에서 설치하거나 아래 줄을 붙여 넣으세요.</p>
+        <span class="tag">macOS · Linux</span>
+        <div class="cmd"><code>curl -fsSL https://ollama.com/install.sh | sh</code><button type="button">복사</button></div>
+        <span class="tag">Windows PowerShell</span>
+        <div class="cmd"><code>irm https://ollama.com/install.ps1 | iex</code><button type="button">복사</button></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h2>GLM-OCR 받기</h2>
+        <p>처음 한 번 2.7GB를 내려받아요.</p>
+        <div class="cmd"><code>ollama pull glm-ocr</code><button type="button">복사</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>사진을 글자·표로</h2>
+    <p>서류 사진을 찍어 컴퓨터로 옮긴 뒤, 사진이 있는 폴더에서 터미널을 열고 실행하세요. <code>./bill.jpg</code> 자리에 내 파일 이름을 넣어요.</p>
+        <span class="tag">표 뽑기</span>
+        <div class="cmd"><code>ollama run glm-ocr Table Recognition: ./bill.jpg</code><button type="button">복사</button></div>
+        <span class="tag">글자 뽑기</span>
+        <div class="cmd"><code>ollama run glm-ocr Text Recognition: ./letter.png</code><button type="button">복사</button></div>
+        <span class="tag">그림·차트 설명</span>
+        <div class="cmd"><code>ollama run glm-ocr Figure Recognition: ./chart.png</code><button type="button">복사</button></div>
+    <p class="muted">명령 형식은 Ollama 공식 GLM-OCR 페이지의 사용법 그대로예요.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>엑셀로 옮기기</h2>
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h2>결과 복사</h2>
+        <p>표가 <code>| 품목 | 수량 | 금액 |</code> 처럼 세로 막대로 나뉘어 나와요. 표 부분만 복사하세요.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h2>엑셀에 붙이고 텍스트 나누기</h2>
+        <p>A1에 붙여 넣고 데이터 → 텍스트 나누기 → 구분 기호에서 기타에 <code>|</code>를 넣으면 칸이 나뉘어요.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h2>(선택) 정리</h2>
+        <p>빈 열과 <code>---</code> 줄을 지우면 끝이에요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>잘 되는 사진 찍기</h2>
+    <div class="how">
+      <div><b>평평하게</b>구겨진 곳을 펴고 위에서 수직으로</div>
+      <div><b>밝게</b>그림자 없이, 글자가 또렷하게</div>
+      <div><b>한 장씩</b>여러 장은 파일을 나눠서</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>막힐 때</h2>
+    <details><summary>파일을 못 찾는대요</summary><p>사진이 있는 폴더에서 터미널을 열었는지 확인하세요. 파일 이름에 띄어쓰기가 있으면 바꿔 주세요.</p></details>
+    <details><summary>숫자가 틀려요</summary><p>금액·계좌 같은 중요한 숫자는 원본과 한 번 대조하세요. OCR은 완벽하지 않아요.</p></details>
+    <details><summary>개인 정보 서류도 돼요?</summary><p>내 컴퓨터에서만 돌아서 사진이 밖으로 나가지 않아요.</p></details>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>매일 새 도구는 <a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></p>
+    <p class="muted">2026년 12월 6일 기준. <a href="https://ollama.com/library/glm-ocr">Ollama GLM-OCR 페이지(사용법 · OmniDocBench v1.5 94.62점)</a>에서 확인했어요.</p>
+  </div>
+</footer>
+<script src="../copy.js"></script>
+</body>
+</html>
