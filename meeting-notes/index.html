@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회의록 자동으로, 무료 Meetily · 아침 테크뉴스</title>
+<meta name="description" content="녹음이 서버로 안 가는 무료 회의록 앱 Meetily 설치와 요약 설정, 잘 되는 요약 프롬프트.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="아침 테크뉴스 가이드">
+<meta property="og:title" content="회의록 자동으로, 무료 Meetily">
+<meta property="og:description" content="녹음이 서버로 안 가는 무료 회의록 앱 Meetily 설치와 요약 설정, 잘 되는 요약 프롬프트.">
+<meta property="og:url" content="https://guides.morningtech.dev/meeting-notes/">
+<meta property="og:image" content="https://guides.morningtech.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://guides.morningtech.dev/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>.cmd.p code{white-space:pre-wrap;font:500 15px/1.6 "Noto Sans KR",sans-serif}.pl{margin:22px 0 4px;font-weight:700}</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <nav class="nav"><a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></nav>
+    <h1>회의록 자동으로, 무료 Meetily</h1>
+    <p class="lede">Meetily는 회의를 받아쓰고 요약까지 내 컴퓨터에서 하는 오픈소스 앱이에요(MIT). 무료 커뮤니티판으로 충분해요.</p>
+    <ul class="facts"><li>무료 · MIT 오픈소스</li><li>녹음은 내 컴퓨터에만</li><li>Zoom · Teams · Meet</li></ul>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>설치</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>운영체제</th><th>방법</th></tr></thead>
+        <tbody>
+          <tr><td data-l="운영체제">윈도우 (x64)</td><td data-l="방법">GitHub 릴리스의 <code>.exe</code> 설치 파일 실행 (AVX2 지원 CPU)</td></tr>
+          <tr><td data-l="운영체제">맥 (Apple Silicon)</td><td data-l="방법"><code>.dmg</code>를 열고 Meetily를 응용 프로그램으로 끌어 넣기</td></tr>
+          <tr><td data-l="운영체제">리눅스</td><td data-l="방법">아래 한 줄 설치</td></tr>
+        </tbody>
+      </table>
+    </div>
+        <span class="tag">Linux (x86_64)</span>
+        <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/Zackriya-Solutions/meetily/main/scripts/install-linux.sh | sh</code><button type="button">복사</button></div>
+    <p>설치 파일은 <a href="https://github.com/Zackriya-Solutions/meetily/releases">GitHub 릴리스</a>나 <a href="https://meetily.ai/pricing">meetily.ai/pricing</a>의 Download Community에서 받아요. 인텔 맥은 공식 설치 파일이 없어요.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>처음 설정</h2>
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h2>받아쓰기 모델 고르기</h2>
+        <p>처음 켜면 받아쓰기 모델(Whisper 또는 Parakeet)을 내려받아요. 한국어 회의라면 Whisper 쪽을 고르세요.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h2>요약 모델 연결</h2>
+        <p>요약은 Ollama(내 컴퓨터)를 권장해요. Ollama를 설치하고 모델 하나를 받아 두세요. 어떤 모델이 맞는지는 '램별 무료 AI 추천표' 가이드를 보세요.</p>
+        <div class="cmd"><code>ollama pull qwen3.5:9b</code><button type="button">복사</button></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h2>회의 시작</h2>
+        <p>회의 앱(Zoom · Teams · Meet)을 켠 상태에서 Meetily의 녹음을 누르면 실시간으로 받아쓰기가 돼요. 끝나면 요약 생성을 누르세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>요약이 잘 나오는 프롬프트</h2>
+    <p class="pl">한국어 회의록</p>
+    <div class="cmd p"><code>아래 회의 받아쓰기를 한국어 회의록으로 정리해 줘.
+1) 한 줄 결론
+2) 결정 사항 (담당자 · 마감일 표)
+3) 미결 쟁점
+4) 다음 회의 전 할 일 3개</code><button type="button">복사</button></div>
+    <p class="pl">임원 공유용</p>
+    <div class="cmd p"><code>이 회의 내용을 회의에 없던 임원에게 보내는 3문장 메시지로 바꿔 줘. 결론과 필요한 결정을 맨 앞에.</code><button type="button">복사</button></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>무료판과 유료판</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>기능</th><th>무료 커뮤니티</th><th>Pro</th></tr></thead>
+        <tbody>
+          <tr><td data-l="기능">실시간 받아쓰기</td><td data-l="무료 커뮤니티">○</td><td data-l="Pro">○</td></tr>
+          <tr><td data-l="기능">내 컴퓨터에서 요약</td><td data-l="무료 커뮤니티">○</td><td data-l="Pro">○</td></tr>
+          <tr><td data-l="기능">화자 구분(누가 말했는지)</td><td data-l="무료 커뮤니티">×</td><td data-l="Pro">○</td></tr>
+          <tr><td data-l="기능">PDF · 워드 내보내기</td><td data-l="무료 커뮤니티">× (복사해서 붙여 넣기)</td><td data-l="Pro">○</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">Pro는 1인 연 120달러(공식 요금표 기준). 회의록 정리만이면 무료판으로 충분해요.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>알아 둘 점</h2>
+    <details><summary>녹음해도 돼요?</summary><p>회의 참석자에게 녹음 사실을 먼저 알리세요. 회사 규정도 확인하세요.</p></details>
+    <details><summary>요약을 클라우드 AI로 하면?</summary><p>Claude · OpenAI 등을 고르면 받아쓴 글만 그 회사로 가요. 녹음 파일은 여전히 내 컴퓨터에 있어요.</p></details>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>매일 새 도구는 <a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></p>
+    <p class="muted">2026년 12월 6일 기준. <a href="https://meetily.ai">meetily.ai</a>, <a href="https://github.com/Zackriya-Solutions/meetily">Meetily 공식 저장소(README)</a>, <a href="https://meetily.ai/pricing">요금표</a>에서 확인했어요.</p>
+  </div>
+</footer>
+<script src="../copy.js"></script>
+</body>
+</html>
