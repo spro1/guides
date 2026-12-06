@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클로드 코드 입문 명령어 총정리 · 아침 테크뉴스</title>
+<meta name="description" content="릴스 '클로드 코드 입문' 1~7편에 나온 명령어 19개를 한 페이지에. 설치부터 언제 무엇을 치는지, 바로 복사해 쓰는 예시까지.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="아침 테크뉴스 가이드">
+<meta property="og:title" content="클로드 코드 입문 명령어 총정리">
+<meta property="og:description" content="1~7편에 나온 명령어 19개, 언제 무엇을 치는지 한 페이지에.">
+<meta property="og:url" content="https://guides.morningtech.dev/claude-code/">
+<meta property="og:image" content="https://guides.morningtech.dev/claude-code/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://guides.morningtech.dev/claude-code/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.ep{padding:28px 0;border-top:1.5px solid var(--line)}
+.ep .no{display:inline-block;font-size:13px;font-weight:700;color:var(--green);background:var(--pale);border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.ep h2{margin-bottom:6px}
+.c{margin:18px 0 0}
+.c h3{margin:0 0 4px;font:700 19px "JetBrains Mono",ui-monospace,monospace;color:var(--green)}
+.c p{margin:0 0 6px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:14px;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none}
+.toc a:hover{border-color:var(--green)}
+.c p code{white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <nav class="nav"><a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></nav>
+    <h1>클로드 코드 입문, 명령어 총정리</h1>
+    <p class="lede">릴스 "클로드 코드 입문" 1~7편에 나온 명령어를 한 페이지에 모았어요. 언제 치는지, 치면 무엇이 되는지, 바로 복사해 쓸 수 있는 예시까지 정리했어요.</p>
+    <ul class="facts"><li>명령어 19개</li><li>7편 순서 그대로</li><li>공식 문서 기준</li></ul>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>상황별로 바로 찾기</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>이럴 때</th><th>이걸 치세요</th></tr></thead>
+        <tbody>
+          <tr><td>처음 시작할 때</td><td><code>claude</code> <code>/init</code> <code>/help</code></td></tr>
+          <tr><td>큰 작업을 맡길 때</td><td><code>/plan</code> <code>/model</code> <code>/btw</code></td></tr>
+          <tr><td>"계속해"를 계속 칠 때</td><td><code>/goal</code></td></tr>
+          <tr><td>대화가 길어져 느려질 때</td><td><code>/context</code> <code>/compact</code> <code>/clear</code></td></tr>
+          <tr><td>클로드가 코드를 망쳤을 때</td><td><code>/rewind</code> <code>/resume</code> <code>/doctor</code></td></tr>
+          <tr><td>커밋하기 전에</td><td><code>/diff</code> <code>/code-review</code> <code>/security-review</code></td></tr>
+          <tr><td>자리를 비울 때</td><td><code>/loop</code> <code>/tasks</code> <code>/schedule</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="check"><b>명령어가 기억 안 나면</b><br>입력창에 슬래시(<code>/</code>)만 쳐도 쓸 수 있는 명령어 목록이 나와요. 글자를 이어서 치면 목록이 좁혀져요.</div>
+    <nav class="toc"><a href="#e0">설치</a><a href="#e1">1편</a><a href="#e2">2편</a><a href="#e3">3편</a><a href="#e4">4편</a><a href="#e5">5편</a><a href="#e6">6편</a><a href="#e7">7편</a></nav>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="e0">
+  <div class="wrap">
+    <h2>먼저, 설치</h2>
+    <p>Claude 유료 요금제(Pro 이상)나 Claude Console 계정이 있어야 써요. 터미널을 열고 내 컴퓨터에 맞는 명령을 붙여 넣으세요.</p>
+    <span class="tag">macOS · Linux · WSL</span>
+    <div class="cmd"><code>curl -fsSL https://claude.ai/install.sh | bash</code><button type="button">복사</button></div>
+    <span class="tag">Windows PowerShell</span>
+    <div class="cmd"><code>irm https://claude.ai/install.ps1 | iex</code><button type="button">복사</button></div>
+    <span class="tag">Homebrew를 쓴다면</span>
+    <div class="cmd"><code>brew install --cask claude-code</code><button type="button">복사</button></div>
+    <p>설치가 끝나면 새 터미널 창에서 아래를 쳐 보세요. 버전 번호가 나오면 성공이에요.</p>
+    <div class="cmd"><code>claude --version</code><button type="button">복사</button></div>
+    <p class="muted">터미널이 처음이면 <a href="https://code.claude.com/docs/en/terminal-guide">공식 터미널 안내</a>부터 보세요. 설치 오류는 <a href="https://code.claude.com/docs/en/troubleshoot-install">설치 문제 해결</a>에 정리돼 있어요.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="ep" id="e1">
+      <span class="no">1편</span>
+      <h2>설치하고 뭐부터 칠까</h2>
+      <div class="c"><h3>claude</h3>
+        <p>프로젝트 폴더에서 치면 대화창이 열려요. 처음 한 번은 브라우저로 로그인해요. 그다음엔 평소 말하듯 시키면 돼요.</p>
+        <div class="cmd"><code>cd 내-프로젝트-폴더
+claude</code><button type="button">복사</button></div>
+        <div class="cmd"><code>이 프로젝트가 뭘 하는지 설명해 줘</code><button type="button">복사</button></div>
+      </div>
+      <div class="c"><h3>/init</h3>
+        <p>프로젝트를 훑어보고 <code>CLAUDE.md</code>라는 안내서를 만들어요. 다음부터는 구조와 규칙을 알고 시작해요. 이 파일은 직접 고쳐도 돼요.</p>
+      </div>
+      <div class="c"><h3>/help</h3>
+        <p>도움말과 쓸 수 있는 명령어를 보여 줘요. 슬래시만 쳐도 목록이 나와요.</p>
+      </div>
+    </div>
+
+    <div class="ep" id="e2">
+      <span class="no">2편</span>
+      <h2>큰 작업, 실수 없이 맡기기</h2>
+      <div class="c"><h3>/plan</h3>
+        <p>계획 모드로 들어가요. 코드를 건드리기 전에 어떤 파일을 어떻게 바꿀지 먼저 보여 주고, 내가 승인해야 작업을 시작해요.</p>
+        <div class="cmd"><code>/plan 로그인 화면에 비밀번호 찾기 버튼 추가</code><button type="button">복사</button></div>
+      </div>
+      <div class="c"><h3>/model</h3>
+        <p>모델 고르는 창이 떠요. 설계처럼 어려운 일은 큰 모델, 단순 반복은 빠른 모델로 바꿔 쓰세요. 고른 모델은 다음 세션 기본값으로 저장돼요.</p>
+      </div>
+      <div class="c"><h3>/btw</h3>
+        <p>작업 중 궁금한 걸 따로 물어봐요. 답은 해 주지만 대화 기록에 들어가지 않아서 하던 작업 흐름이 안 흐트러져요.</p>
+        <div class="cmd"><code>/btw 이 프로젝트 테스트는 어떤 명령으로 돌려?</code><button type="button">복사</button></div>
+      </div>
+    </div>
+
+    <div class="ep" id="e3">
+      <span class="no">3편</span>
+      <h2>"계속해" 그만 치기</h2>
+      <div class="c"><h3>/goal</h3>
+        <p>끝나는 조건을 적으면, 그 조건이 채워질 때까지 클로드가 여러 번에 걸쳐 스스로 작업을 이어가요.</p>
+        <div class="cmd"><code>/goal 테스트가 모두 통과할 때까지</code><button type="button">복사</button></div>
+        <p><code>/goal</code>만 치면 지금 목표를 보여 주고, <code>/goal clear</code>로 중간에 그만둬요.</p>
+        <div class="warn">요령: "잘 될 때까지"처럼 흐릿한 말 대신 "테스트 통과", "빌드 성공"처럼 확인할 수 있는 조건으로 쓰세요.</div>
+      </div>
+    </div>
+
+    <div class="ep" id="e4">
+      <span class="no">4편</span>
+      <h2>대화가 길어져 느려질 때</h2>
+      <div class="c"><h3>/context</h3>
+        <p>기억 공간(컨텍스트)이 얼마나 찼고 무엇이 자리를 차지하는지 색깔 격자로 보여 줘요.</p>
+      </div>
+      <div class="c"><h3>/compact</h3>
+        <p>하던 일을 이어서 할 때. 지금까지 대화를 요약해서 공간을 비워요. 요약할 때 챙길 내용을 뒤에 적을 수도 있어요.</p>
+        <div class="cmd"><code>/compact 지금까지 바꾼 파일 목록과 남은 할 일 위주로</code><button type="button">복사</button></div>
+      </div>
+      <div class="c"><h3>/clear</h3>
+        <p>새 일을 시작할 때. 대화를 비우고 새로 시작해요. <code>CLAUDE.md</code>에 적어 둔 프로젝트 정보는 그대로 남고, 지운 대화는 <code>/resume</code>으로 다시 열 수 있어요.</p>
+      </div>
+      <div class="check"><b>한 줄 정리</b><br>이어서 할 땐 <code>/compact</code>, 새 일은 <code>/clear</code>.</div>
+    </div>
+
+    <div class="ep" id="e5">
+      <span class="no">5편</span>
+      <h2>클로드가 코드를 망쳤을 때</h2>
+      <div class="c"><h3>/rewind</h3>
+        <p>보냈던 메시지 목록에서 시점을 고르면 코드와 대화를 그때로 되돌려요. 코드만, 또는 대화만 되돌릴 수도 있어요. 입력창이 비어 있을 때 <code>Esc</code>를 두 번 눌러도 열려요.</p>
+        <p class="muted">클로드가 파일 편집 기능으로 바꾼 것만 되돌려요. 터미널 명령으로만 바뀐 파일은 Git으로 되돌리세요.</p>
+      </div>
+      <div class="c"><h3>/resume</h3>
+        <p>실수로 닫았거나 어제 하던 대화를 목록에서 골라 이어 가요. 터미널에서 바로 이어 가려면 <code>claude -c</code>(가장 최근 대화)도 돼요.</p>
+      </div>
+      <div class="c"><h3>/doctor</h3>
+        <p>코드가 아니라 클로드 코드 자체가 이상할 때. 설치, 설정, 확장, <code>CLAUDE.md</code> 문제를 점검하고 고칠 방법을 제안해요. 고치기 전에 확인을 받아요.</p>
+      </div>
+      <div class="check"><b>한 줄 정리</b><br>코드는 rewind, 대화는 resume, 프로그램은 doctor.</div>
+    </div>
+
+    <div class="ep" id="e6">
+      <span class="no">6편</span>
+      <h2>커밋하기 전에 꼭 칠 세 가지</h2>
+      <div class="c"><h3>/diff</h3>
+        <p>클로드가 바꾼 것까지 포함해, 어떤 파일의 어느 줄이 바뀌었는지 한 화면에서 보여 줘요. 터미널 창이 좁으면 잘 안 열리니 창을 넓게 쓰세요.</p>
+      </div>
+      <div class="c"><h3>/code-review</h3>
+        <p>바뀐 코드에서 버그가 될 만한 곳을 찾아요. <code>--fix</code>를 붙이면 찾은 문제를 바로 고쳐 줘요.</p>
+        <div class="cmd"><code>/code-review --fix</code><button type="button">복사</button></div>
+      </div>
+      <div class="c"><h3>/security-review</h3>
+        <p>지금 브랜치의 변경에서 명령어 주입, 인증 문제, 데이터 노출 같은 보안 구멍을 따로 점검해요. Git 저장소에 <code>origin</code> 원격이 있어야 해요.</p>
+      </div>
+      <div class="check"><b>한 줄 정리</b><br>보고(diff), 검사하고(code-review), 보안까지(security-review) 확인한 뒤에 올리세요.</div>
+    </div>
+
+    <div class="ep" id="e7">
+      <span class="no">7편</span>
+      <h2>자리 비워도 알아서 일하게</h2>
+      <div class="c"><h3>/loop</h3>
+        <p>간격과 할 일을 적으면 세션이 열려 있는 동안 반복 실행해요. 간격 단위는 <code>s</code> <code>m</code> <code>h</code> <code>d</code>. 간격을 빼면 클로드가 알아서 정해요.</p>
+        <div class="cmd"><code>/loop 5m 배포 끝났는지 확인하고 결과 알려줘</code><button type="button">복사</button></div>
+        <p class="muted">터미널을 닫으면 멈춰요. 정해진 간격 반복을 끄려면 "배포 확인 반복 취소해 줘"처럼 말로 시키세요. 안 끄면 30일 뒤 자동으로 끝나요.</p>
+      </div>
+      <div class="c"><h3>/tasks</h3>
+        <p>지금 세션에서 돌고 있는 백그라운드 작업 목록을 보고 관리해요.</p>
+      </div>
+      <div class="c"><h3>/schedule</h3>
+        <p>매일 아침처럼 정해진 시간에 돌릴 일을 클라우드 예약 작업으로 만들어요. 클로드가 대화로 하나씩 물어보며 설정해 주고, 내 컴퓨터가 꺼져 있어도 돌아가요. 최소 간격은 1시간이에요.</p>
+        <div class="cmd"><code>/schedule 평일 아침 9시에 어제 들어온 이슈 요약해 줘</code><button type="button">복사</button></div>
+      </div>
+      <div class="check"><b>한 줄 정리</b><br>반복은 loop, 확인은 tasks, 일정은 schedule.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>같이 알아 두면 좋은 키</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>키</th><th>하는 일</th></tr></thead>
+        <tbody>
+          <tr><td><code>/</code></td><td>명령어 목록 열기</td></tr>
+          <tr><td><code>Shift+Tab</code></td><td>권한 모드 바꾸기(얼마나 묻고 진행할지)</td></tr>
+          <tr><td><code>Esc</code> 두 번</td><td>입력창이 비어 있으면 되돌리기(/rewind) 메뉴 열기</td></tr>
+          <tr><td><code>↑</code></td><td>이전에 친 입력 다시 불러오기</td></tr>
+          <tr><td><code>/exit</code></td><td>클로드 코드 끝내기(<code>Ctrl+D</code> 두 번도 돼요)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>매일 새 소식은 <a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></p>
+    <p class="muted">2026년 12월 6일 기준. <a href="https://code.claude.com/docs/en/commands">Claude Code 명령어 문서</a>, <a href="https://code.claude.com/docs/en/quickstart">빠른 시작</a>, <a href="https://code.claude.com/docs/en/checkpointing">체크포인트</a>, <a href="https://code.claude.com/docs/en/scheduled-tasks">예약 작업</a> 공식 문서에서 확인했어요. 명령어는 버전에 따라 바뀔 수 있으니 <code>/help</code>로 확인하세요.</p>
+  </div>
+</footer>
+<script src="../copy.js"></script>
+</body>
+</html>
