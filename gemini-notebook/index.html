@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF를 팟캐스트·슬라이드로, Gemini Notebook · 아침 테크뉴스</title>
+<meta name="description" content="구글 Gemini Notebook(구 NotebookLM)으로 자료를 오디오 요약·영상·마인드맵·슬라이드로. 자료 넣는 순서와 질문 모음.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="아침 테크뉴스 가이드">
+<meta property="og:title" content="PDF를 팟캐스트·슬라이드로, Gemini Notebook">
+<meta property="og:description" content="구글 Gemini Notebook(구 NotebookLM)으로 자료를 오디오 요약·영상·마인드맵·슬라이드로. 자료 넣는 순서와 질문 모음.">
+<meta property="og:url" content="https://guides.morningtech.dev/gemini-notebook/">
+<meta property="og:image" content="https://guides.morningtech.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://guides.morningtech.dev/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>.cmd.p code{white-space:pre-wrap;font:500 15px/1.6 "Noto Sans KR",sans-serif}.pl{margin:22px 0 4px;font-weight:700}</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <nav class="nav"><a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></nav>
+    <h1>PDF를 팟캐스트·슬라이드로, Gemini Notebook</h1>
+    <p class="lede">Gemini Notebook은 구글의 무료 AI 노트예요. 예전 이름은 NotebookLM이고, 내가 넣은 자료만 보고 답해요.</p>
+    <ul class="facts"><li>무료</li><li>구글 공식</li><li>구 NotebookLM</li></ul>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>시작하기</h2>
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h2>접속</h2>
+        <p><a href="https://notebook.google.com">notebook.google.com</a>에 구글 계정으로 로그인해요. 모바일 앱도 있어요.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h2>새 노트북 만들고 자료 넣기</h2>
+        <p>PDF, 구글 문서, 웹 주소, 유튜브 링크, 붙여 넣은 글을 자료(소스)로 넣어요. 무료로 노트북 100개, 노트북마다 자료 50개까지예요.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h2>스튜디오에서 결과물 만들기</h2>
+        <p>오른쪽 스튜디오에서 오디오 개요(두 사람 대화), 동영상 개요, 마인드맵, 슬라이드를 눌러 만들어요. 한국어로 받으려면 설정에서 출력 언어를 한국어로 바꿔요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>이렇게 써요</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>자료</th><th>만들 것</th></tr></thead>
+        <tbody>
+          <tr><td data-l="자료">두꺼운 보고서 PDF</td><td data-l="만들 것">오디오 개요 → 출퇴근길에 듣기</td></tr>
+          <tr><td data-l="자료">강의·세미나 유튜브</td><td data-l="만들 것">핵심 요약 + 마인드맵</td></tr>
+          <tr><td data-l="자료">회의 자료 여러 개</td><td data-l="만들 것">슬라이드 초안</td></tr>
+          <tr><td data-l="자료">시험 범위 교재</td><td data-l="만들 것">퀴즈 · 학습 가이드</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>잘 되는 질문 모음</h2>
+    <p class="pl">핵심부터</p>
+    <div class="cmd p"><code>이 자료들에서 가장 중요한 결론 3개를 근거가 있는 쪽 번호와 함께 알려 줘.</code><button type="button">복사</button></div>
+    <p class="pl">비교</p>
+    <div class="cmd p"><code>자료 A와 B가 서로 다르게 말하는 부분을 표로 정리해 줘.</code><button type="button">복사</button></div>
+    <p class="pl">내 상황에 적용</p>
+    <div class="cmd p"><code>나는 [직무]야. 이 자료에서 내 일에 바로 쓸 수 있는 것 5개를 골라 줘.</code><button type="button">복사</button></div>
+    <p class="pl">오디오 개요 맞춤</p>
+    <div class="cmd p"><code>(오디오 개요 맞춤 설정에 입력) 초보자가 듣는다고 생각하고, 숫자 위주로, 10분 안쪽으로 설명해 줘.</code><button type="button">복사</button></div>
+    <p class="pl">빠진 것 찾기</p>
+    <div class="cmd p"><code>이 자료만으로는 답할 수 없는 질문 5개를 알려 줘. 추가로 찾아야 할 자료도.</code><button type="button">복사</button></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>알아 둘 점</h2>
+    <details><summary>정말 무료예요?</summary><p>네. 무료로 노트북 100개, 노트북당 자료 50개, 오디오·영상 요약은 하루 3번까지예요. 슬라이드도 무료는 횟수 제한이 있어요. 유료 AI 요금제에 가입하면 한도가 늘어나고, 한도는 바뀔 수 있어요(<a href="https://support.google.com/notebooklm/answer/16213268">구글 고객센터</a>).</p></details>
+    <details><summary>회사 자료를 넣어도 돼요?</summary><p>넣기 전에 사내 규정과 구글의 Gemini Notebook 개인정보 안내를 먼저 확인하세요. 고객 이름·금액은 지우고 넣는 게 안전해요.</p></details>
+    <details><summary>NotebookLM이랑 같은 거예요?</summary><p>네. 최근 Gemini Notebook으로 이름이 바뀌었어요. 예전 주소로 들어가도 이동돼요.</p></details>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>매일 새 도구는 <a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></p>
+    <p class="muted">2026년 12월 6일 기준. <a href="https://notebook.google.com">notebook.google.com</a>, <a href="https://support.google.com/notebooklm/answer/16213268">구글 고객센터 사용 한도</a>에서 확인했어요.</p>
+  </div>
+</footer>
+<script src="../copy.js"></script>
+</body>
+</html>
