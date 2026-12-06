@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 컴퓨터에서 무료로 Qwen4 돌리기 · 아침 테크뉴스</title>
+<meta name="description" content="알리바바 Qwen4-35B-A3B를 구독료 없이 내 컴퓨터에서. 메모리별로 고르는 방법, Ollama 한 줄 실행, 16~32GB 컴퓨터용 Unsloth 설치까지.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="아침 테크뉴스 가이드">
+<meta property="og:title" content="내 컴퓨터에서 무료로 Qwen4 돌리기">
+<meta property="og:description" content="메모리별 방법 고르기, Ollama 한 줄 실행, 16~32GB 컴퓨터용 Unsloth 설치.">
+<meta property="og:url" content="https://guides.morningtech.dev/qwen4/">
+<meta property="og:image" content="https://guides.morningtech.dev/qwen4/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://guides.morningtech.dev/qwen4/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <nav class="nav"><a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></nav>
+    <h1>내 컴퓨터에서 무료로 Qwen4 돌리기</h1>
+    <p class="lede">릴스에 나온 알리바바 Qwen4-35B-A3B를 구독료 없이 내 컴퓨터에서 써 보는 방법이에요. 전체는 350억 개지만 한 번에 30억 개만 써서, 큰 그래픽카드가 없어도 메모리만 넉넉하면 돌아가요.</p>
+    <ul class="facts"><li>Apache 2.0 · 무료</li><li>인터넷 없이 내 컴퓨터에서</li><li>맥 · 윈도우 · 리눅스</li></ul>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>먼저, 내 컴퓨터 메모리 확인</h2>
+    <p>모델 전체가 메모리에 올라가야 해요. 맥은 메모리(통합 메모리), 윈도우·리눅스는 램과 그래픽카드 메모리를 합친 양을 보세요.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>내 메모리</th><th>이렇게 하세요</th></tr></thead>
+        <tbody>
+          <tr><td>48GB 이상</td><td>방법 1. Ollama로 한 줄 실행 (내려받는 양 약 37GB)</td></tr>
+          <tr><td>32GB</td><td>방법 2. Unsloth에서 <code>UD-Q4_K_XL</code></td></tr>
+          <tr><td>24GB</td><td>방법 2. Unsloth에서 <code>UD-IQ4_XS</code></td></tr>
+          <tr><td>16GB</td><td>방법 2. Unsloth에서 <code>UD-Q3_K_XL</code> (짧은 대화 위주)</td></tr>
+          <tr><td>12GB 이하</td><td>권하지 않아요. 가장 작은 <code>UD-IQ2_XXS</code>도 답이 맴돌 수 있어요</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="check"><b>메모리 보는 법</b><br>맥: 왼쪽 위 사과 메뉴 → 이 Mac에 관하여 → 메모리<br>윈도우: 작업 관리자(Ctrl+Shift+Esc) → 성능 → 메모리</div>
+    <p class="muted">48GB 기준은 Ollama 기본 모델 크기(36~37GB)에 여유를 더한 값이고, 16~32GB 추천은 Unsloth 공식 가이드 기준이에요.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>방법 1. Ollama로 한 줄 실행 (메모리 48GB 이상)</h2>
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h2>Ollama 설치</h2>
+        <p>터미널(윈도우는 PowerShell)을 열고 내 컴퓨터에 맞는 줄을 붙여 넣으세요. <a href="https://ollama.com/download">ollama.com/download</a>에서 설치 파일을 받아도 돼요.</p>
+        <span class="tag">macOS · Linux</span>
+        <div class="cmd"><code>curl -fsSL https://ollama.com/install.sh | sh</code><button type="button">복사</button></div>
+        <span class="tag">Windows PowerShell</span>
+        <div class="cmd"><code>irm https://ollama.com/install.ps1 | iex</code><button type="button">복사</button></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h2>Qwen4 내려받고 바로 대화</h2>
+        <p>처음 한 번은 약 37GB를 내려받아요. 끝나면 그 자리에서 대화가 시작돼요. 다음부터는 같은 명령으로 바로 켜져요.</p>
+        <div class="cmd"><code>ollama run qwen4</code><button type="button">복사</button></div>
+        <p class="muted">글자만이 아니라 이미지도 넣을 수 있어요. 대화를 끝내려면 <code>/bye</code>.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h2>(선택) 클로드 코드에 붙여서 코딩 시키기</h2>
+        <p>Ollama 공식 페이지에 나온 명령이에요. 클로드 코드가 설치돼 있으면 Qwen4를 두뇌로 써서 내 컴퓨터 안에서 코딩을 맡길 수 있어요.</p>
+        <div class="cmd"><code>ollama launch claude --model qwen4</code><button type="button">복사</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>방법 2. 메모리 16~32GB라면 Unsloth</h2>
+    <p>Unsloth는 무료 오픈소스 앱이에요. 모델을 더 작게 줄인 버전을 쓰고, 일부 데이터는 메모리 대신 SSD에서 읽어서 메모리를 30% 넘게 아껴요. 화면에서 클릭으로 내려받고 대화해요.</p>
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h2>Unsloth 설치</h2>
+        <p><a href="https://unsloth.ai/docs/models/qwen4">공식 가이드</a>에서 앱을 내려받거나, 아래 줄을 붙여 넣으세요.</p>
+        <span class="tag">macOS · Linux · WSL</span>
+        <div class="cmd"><code>curl -fsSL https://unsloth.ai/install.sh | sh</code><button type="button">복사</button></div>
+        <span class="tag">Windows PowerShell</span>
+        <div class="cmd"><code>irm https://unsloth.ai/install.ps1 | iex</code><button type="button">복사</button></div>
+        <span class="tag">Homebrew를 쓴다면</span>
+        <div class="cmd"><code>brew install --cask unsloth</code><button type="button">복사</button></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h2>모델 찾아서 내려받기</h2>
+        <p>Unsloth의 Chat이나 Model hub에서 아래 이름을 검색하고, 위 표에서 내 메모리에 맞는 버전을 고르세요.</p>
+        <div class="cmd"><code>unsloth/Qwen4-35B-A3B-GGUF</code><button type="button">복사</button></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h2>Chat에서 고르고 대화</h2>
+        <p>내려받은 모델을 Chat에서 고르면 끝이에요. 온도 같은 설정은 Unsloth가 알아서 맞춰요. 맥이라면 글자 전용 MLX 버전도 고를 수 있어요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>생각의 깊이 고르기</h2>
+    <div class="how">
+      <div><b>xhigh</b>오래 걸려도 어려운 코딩·분석</div>
+      <div><b>high (기본)</b>대부분의 작업</div>
+      <div><b>low</b>빠른 답이 필요할 때</div>
+      <div><b>off</b>생각 없이 바로 답하기</div>
+    </div>
+    <p class="muted">코딩·에이전트 작업엔 생각을 켜고, 간단한 질문엔 끄는 걸 공식 가이드가 권해요. Unsloth에는 켜고 끄는 스위치가 있어요.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>막힐 때</h2>
+    <details><summary>너무 느려요</summary><p>메모리가 빠듯하면 컴퓨터가 SSD로 넘겨 쓰면서 느려져요. 다른 앱을 닫거나, 방법 2에서 한 단계 작은 버전(예: Q4 → IQ4_XS)을 고르세요. 그래픽카드가 없으면 첫 답이 나오기까지 시간이 걸릴 수 있어요.</p></details>
+    <details><summary>디스크 공간이 얼마나 필요해요?</summary><p>Ollama 기본 모델은 약 37GB, Unsloth 4비트 버전은 약 36GB(모델 + SSD에서 읽는 표 포함)예요. 넉넉히 50GB는 비워 두세요.</p></details>
+    <details><summary>답이 같은 말을 반복해요</summary><p>가장 작은 버전(1~2비트)에서 생길 수 있어요. 한 단계 큰 버전을 쓰거나, 생각 깊이를 off로 바꿔 보세요.</p></details>
+    <details><summary>회사 일에 써도 되나요?</summary><p>Apache 2.0 라이선스라 상업적으로 써도 돼요. 내 컴퓨터에서 돌리면 입력한 내용이 밖으로 나가지 않아요.</p></details>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>매일 새 도구는 <a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></p>
+    <p class="muted">2026년 12월 6일 기준. <a href="https://github.com/QwenLM/Qwen4">Qwen4 공식 저장소</a>, <a href="https://ollama.com/library/qwen4">Ollama qwen4 페이지</a>, <a href="https://unsloth.ai/docs/models/qwen4">Unsloth Qwen4 가이드</a>에서 확인했어요.</p>
+  </div>
+</footer>
+<script src="../copy.js"></script>
+</body>
+</html>
