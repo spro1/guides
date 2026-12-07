@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클로드 코드 한도 아끼는 3가지 (공식 명령 2개 + 무료 오픈소스) · 아침 테크뉴스</title>
+<meta name="description" content="클로드 코드 사용량을 덜 쓰는 방법: /clear, /usage 추천 고치기, 오픈소스 Headroom 압축. 설치 복붙 명령과 조건.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="아침 테크뉴스 가이드">
+<meta property="og:title" content="클로드 코드 한도 아끼는 3가지 (공식 명령 2개 + 무료 오픈소스)">
+<meta property="og:description" content="클로드 코드 사용량을 덜 쓰는 방법: /clear, /usage 추천 고치기, 오픈소스 Headroom 압축. 설치 복붙 명령과 조건.">
+<meta property="og:url" content="https://guides.morningtech.dev/claude-limit/">
+<meta property="og:image" content="https://guides.morningtech.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://guides.morningtech.dev/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>.cmd.p code{white-space:pre-wrap;font:500 15px/1.6 "Noto Sans KR",sans-serif}.pl{margin:22px 0 4px;font-weight:700}</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <nav class="nav"><a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></nav>
+    <h1>클로드 코드 한도 아끼는 3가지 (공식 명령 2개 + 무료 오픈소스)</h1>
+    <p class="lede">클로드 코드는 질문할 때마다 지금까지의 대화 전체를 다시 보내요. 그래서 대화가 길수록 한도가 빨리 닳아요. 공식 명령 2개로 낭비를 줄이고, 무료 오픈소스 Headroom으로 도구 결과·로그를 압축해 보세요. 이 페이지는 <b>클로드 코드(터미널·데스크톱 Code 탭)</b> 기준이에요. claude.ai 웹 채팅 한도에는 1·3번이 해당되지 않아요.</p>
+    <ul class="facts"><li>클로드 코드 기준</li><li>공식 문서 확인</li><li>Headroom 0.45.0 (Apache-2.0)</li></ul>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>1. 다른 일로 넘어갈 땐 /clear</h2>
+    <p>지난 대화가 남아 있으면 상관없는 질문에도 그 대화 전체가 같이 전송돼요. 공식 문서도 작업을 바꿀 때 <code>/clear</code>로 새로 시작하라고 권해요. 나중에 이어 하려면 먼저 이름을 붙여 두세요.</p>
+        <span class="tag">① 이름 붙이기</span>
+        <div class="cmd"><code>/rename 로그인-버그</code><button type="button">복사</button></div>
+        <span class="tag">② 비우기</span>
+        <div class="cmd"><code>/clear</code><button type="button">복사</button></div>
+        <span class="tag">③ 나중에 다시 열기</span>
+        <div class="cmd"><code>/resume</code><button type="button">복사</button></div>
+    <p>이어서 해야 하는 일이면 비우는 대신 요약만 남기세요. 남길 내용을 적어 주면 그것만 남겨요.</p>
+        <div class="cmd"><code>/compact 지금 고치는 파일과 실패한 테스트만 남겨 줘</code><button type="button">복사</button></div>
+    <p class="muted">주의: <code>/compact</code>는 긴 대화를 읽어서 요약하므로 그 자체로 사용량이 들어요. 완전히 새로 시작할 거면 <code>/clear</code>가 낫다고 공식 문서에 나와 있어요.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>2. /usage로 한도 먹는 범인 찾기</h2>
+    <p>Pro·Max·Team·Enterprise 요금제라면 <code>/usage</code> 화면에 무엇이 한도를 쓰는지(스킬·서브에이전트·MCP 서버별 비율)와 고칠 점이 한 줄씩 나와요. 예: <code>25% Trim ~/code/api/CLAUDE.md · 49k tokens per request</code></p>
+        <div class="cmd"><code>/usage</code><button type="button">복사</button></div>
+    <p>아래에 <b>f to fix</b>가 보이면 <b>f</b>를 누르세요. 클로드 코드가 고칠 수 있는 항목을 대신 고쳐요(바꾸기 전에 보여 줘요). <b>d</b>/<b>w</b>로 24시간·7일을 바꿔 볼 수 있어요.</p>
+    <p class="muted">조건: f 단축키는 클로드 코드 v2.1.305 이상. 비율은 '이 항목이 관련된 사용량'이지 '아끼는 양'이 아니에요. 이 컴퓨터 기록만 계산해서 다른 기기·claude.ai 사용량은 빠져요.</p>
+    <p>같이 하면 좋은 공식 팁</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>방법</th><th>명령</th></tr></thead>
+        <tbody>
+          <tr><td data-l="방법">간단한 일은 가벼운 모델로</td><td data-l="명령"><code>/model</code>에서 Sonnet 선택</td></tr>
+          <tr><td data-l="방법">깊게 생각할 필요 없는 일</td><td data-l="명령"><code>/effort</code>로 단계 낮추기</td></tr>
+          <tr><td data-l="방법">안 쓰는 MCP 서버 끄기</td><td data-l="명령"><code>/mcp</code></td></tr>
+          <tr><td data-l="방법">CLAUDE.md는 200줄 이하로</td><td data-l="명령">자주 안 쓰는 지침은 스킬로 옮기기</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>3. 무료 오픈소스 Headroom으로 압축</h2>
+    <p>Headroom은 도구 결과·로그·JSON·대화 기록을 클로드에 보내기 전에 내 컴퓨터에서 압축해요. API 키나 모델 다운로드 없이 돌아가고, 원본은 내 컴퓨터에 남겨 둬요. 파이썬 3.11 이상이 필요해요(Windows·macOS·Linux).</p>
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h2>설치</h2>
+        <div class="cmd"><code>pip install &quot;headroom-ai[proxy]&quot;</code><button type="button">복사</button></div>
+        <p>uv를 쓰면 따로 떨어진 환경에 설치돼요.</p>
+        <div class="cmd"><code>uv tool install --python 3.13 &quot;headroom-ai[all]&quot;</code><button type="button">복사</button></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h2>클로드 코드를 Headroom으로 감싸서 실행</h2>
+        <div class="cmd"><code>headroom wrap claude</code><button type="button">복사</button></div>
+        <p>직접 설정하려면 프록시를 켜고(기본 127.0.0.1:8787) 주소를 지정해요.</p>
+        <div class="cmd"><code>headroom proxy --port 8787</code><button type="button">복사</button></div>
+        <div class="cmd"><code>ANTHROPIC_BASE_URL=http://localhost:8787 claude</code><button type="button">복사</button></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h2>아낀 양 확인</h2>
+        <div class="cmd"><code>headroom savings</code><button type="button">복사</button></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <div>
+        <h2>사용 통계 끄기(선택)</h2>
+        <p>프록시는 기본으로 익명 사용 통계를 보내요. 끄려면 실행 전에 아래를 설정하세요.</p>
+        <div class="cmd"><code>export HEADROOM_BEACON=off</code><button type="button">복사</button></div>
+        <p>업데이트 확인까지 모든 외부 연결을 막으려면</p>
+        <div class="cmd"><code>export HEADROOM_OFFLINE=1</code><button type="button">복사</button></div>
+      </div>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>작업 종류</th><th>개발사 측정</th></tr></thead>
+        <tbody>
+          <tr><td data-l="작업 종류">반복되는 JSON 배열·로그</td><td data-l="개발사 측정">90% 이상 감소</td></tr>
+          <tr><td data-l="작업 종류">에이전트 작업 4가지</td><td data-l="개발사 측정">입력 토큰 21~57% 감소</td></tr>
+          <tr><td data-l="작업 종류">긴 글(산문)</td><td data-l="개발사 측정">거의 안 줄어요</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">개발사가 직접 잰 수치예요. 한 사용자의 한 달 실측은 약 26%였어요. 내 작업으로 직접 확인하세요.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>알아 둘 점</h2>
+    <details><summary>Pro·Max 구독 로그인에서도 Headroom이 돼요?</summary><p>Headroom 공식 문서에 구독 로그인 지원이 따로 적혀 있지 않아요. API 키로 쓰는 경우가 문서에 나온 방식이에요. 구독에서 안 되면 1·2번만으로도 낭비를 꽤 줄일 수 있어요.</p></details>
+    <details><summary>압축하면 답이 나빠지지 않아요?</summary><p>Headroom은 반복되거나 정보가 적은 부분을 빼는 손실 압축이에요. 오류 줄·스택 트레이스·튀는 값은 남긴다고 하지만, 아직 베타(4 - Beta)라서 중요한 작업은 끄고 비교해 보세요.</p></details>
+    <details><summary>claude.ai 웹 채팅에도 쓸 수 있어요?</summary><p>1번(/clear)·3번(Headroom)은 클로드 코드용이에요. 웹 채팅은 주제가 바뀌면 새 채팅을 여는 게 같은 효과예요.</p></details>
+    <details><summary>돈이 드나요?</summary><p>Headroom은 Apache-2.0 무료 오픈소스예요. 클로드 코드 자체는 유료 요금제나 API 사용량이 필요해요.</p></details>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>매일 새 도구는 <a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></p>
+    <p class="muted">2026년 12월 7일 기준. <a href="https://code.claude.com/docs/en/costs">Claude Code 공식 문서(Manage costs)</a>, <a href="https://pypi.org/project/headroom-ai/">PyPI headroom-ai 0.45.0</a>, <a href="https://docs.headroomlabs.ai/docs/proxy">Headroom 문서</a>, <a href="https://github.com/headroomlabs-ai/headroom">GitHub headroomlabs-ai/headroom</a>에서 확인했어요.</p>
+  </div>
+</footer>
+<script src="../copy.js"></script>
+</body>
+</html>
