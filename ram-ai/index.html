@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>램별 무료 AI 추천표 · 아침 테크뉴스</title>
+<meta name="description" content="램 크기로 돌릴 수 있는 무료 AI를 고르고, CPU·그래픽카드로 속도를 가늠해요. 8·16·32·64GB별 추천 모델과 Ollama 설치 순서.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="아침 테크뉴스 가이드">
+<meta property="og:title" content="램별 무료 AI 추천표">
+<meta property="og:description" content="램 크기로 돌릴 수 있는 무료 AI를 고르고, CPU·그래픽카드로 속도를 가늠해요. 8·16·32·64GB별 추천 모델과 Ollama 설치 순서.">
+<meta property="og:url" content="https://guides.morningtech.dev/ram-ai/">
+<meta property="og:image" content="https://guides.morningtech.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://guides.morningtech.dev/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>.cmd.p code{white-space:pre-wrap;font:500 15px/1.6 "Noto Sans KR",sans-serif}.pl{margin:22px 0 4px;font-weight:700}</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <nav class="nav"><a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></nav>
+    <h1>램별 무료 AI 추천표</h1>
+    <p class="lede">구독료 없이 내 컴퓨터에서 돌리는 AI는 램(메모리) 크기로 고르고, 속도는 CPU·그래픽카드로 가늠하면 돼요. 릴스에 나온 표 그대로, 설치 순서까지 정리했어요. 다만 ChatGPT·Claude 최신 유료 모델만큼 똑똑하진 않아요.</p>
+    <ul class="facts"><li>무료</li><li>인터넷 없이</li><li>맥 · 윈도우 · 리눅스</li></ul>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>1. 내 램 확인 (10초)</h2>
+    <div class="check"><b>메모리 보는 법</b><br>맥: 왼쪽 위 사과 메뉴 → 이 Mac에 관하여 → 메모리<br>윈도우: 작업 관리자(Ctrl+Shift+Esc) → 성능 → 메모리</div>
+    <p>맥은 메모리(통합 메모리) 숫자를, 윈도우는 램 숫자를 보세요. 운영체제와 다른 앱이 쓰는 몫이 있어서 모델 크기는 램의 절반 안팎이 편해요.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>2. 램 다음으로 볼 것: CPU · 그래픽카드</h2>
+    <p>램은 <b>어떤 크기의 모델이 들어가는지</b>를, CPU와 그래픽카드는 <b>얼마나 빨리 답하는지</b>를 정해요. 같은 16GB라도 컴퓨터에 따라 속도 차이가 커요.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>내 컴퓨터</th><th>Ollama가 쓰는 것</th><th>속도</th><th>고르는 법</th></tr></thead>
+        <tbody>
+          <tr><td data-l="내 컴퓨터">맥 (M1 이상 Apple 칩)</td><td data-l="Ollama가 쓰는 것">GPU까지 씀 (Metal)</td><td data-l="속도">빠름</td><td data-l="고르는 법">표 그대로</td></tr>
+          <tr><td data-l="내 컴퓨터">인텔 맥</td><td data-l="Ollama가 쓰는 것">CPU만</td><td data-l="속도">느린 편</td><td data-l="고르는 법">표에서 한 칸 작게</td></tr>
+          <tr><td data-l="내 컴퓨터">윈도우·리눅스 + 엔비디아 그래픽카드</td><td data-l="Ollama가 쓰는 것">그래픽카드 (GTX 900 시리즈 이후 · 드라이버 550 이상)</td><td data-l="속도">가장 빠름</td><td data-l="고르는 법">그래픽카드 메모리(VRAM)에 들어가면 가장 빨라요</td></tr>
+          <tr><td data-l="내 컴퓨터">윈도우·리눅스 + AMD 라데온</td><td data-l="Ollama가 쓰는 것">일부 모델 지원 (ROCm · Vulkan)</td><td data-l="속도">모델마다 다름</td><td data-l="고르는 법">Ollama 공식 GPU 문서에서 내 카드 확인</td></tr>
+          <tr><td data-l="내 컴퓨터">그래픽카드 없음 (CPU만)</td><td data-l="Ollama가 쓰는 것">CPU</td><td data-l="속도">느린 편</td><td data-l="고르는 법">한 칸 작게. AVX2 지원 CPU가 가장 빨라요</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">AVX2는 대략 인텔 4세대 코어(2013년)·AMD 라이젠 이후 CPU에 있어요. 더 오래된 CPU도 돌아가긴 하지만 많이 느려요. 출처: <a href="https://docs.ollama.com/gpu">Ollama GPU 문서</a>, <a href="https://docs.ollama.com/macos">macOS 요구 사항</a>, <a href="https://docs.ollama.com/troubleshooting">문제 해결(CPU 라이브러리)</a></p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>3. 램별 추천표</h2>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>내 램</th><th>추천 모델</th><th>받는 크기</th><th>잘하는 일</th><th>명령</th></tr></thead>
+        <tbody>
+          <tr><td data-l="내 램">8GB</td><td data-l="추천 모델">Qwen3.5 4B</td><td data-l="받는 크기">3.3GB</td><td data-l="잘하는 일">요약 · 번역 · 짧은 글</td><td data-l="명령"><code>ollama run qwen3.5:4b</code></td></tr>
+          <tr><td data-l="내 램">16GB</td><td data-l="추천 모델">Gemma 4 12B</td><td data-l="받는 크기">7.7GB</td><td data-l="잘하는 일">글 + 사진·스크린샷 읽기</td><td data-l="명령"><code>ollama run gemma4:12b</code></td></tr>
+          <tr><td data-l="내 램">16GB (대안)</td><td data-l="추천 모델">Qwen3.5 9B</td><td data-l="받는 크기">6.6GB</td><td data-l="잘하는 일">가장 무난한 첫 모델</td><td data-l="명령"><code>ollama run qwen3.5:9b</code></td></tr>
+          <tr><td data-l="내 램">32GB</td><td data-l="추천 모델">Qwen3.8 27B</td><td data-l="받는 크기">18GB</td><td data-l="잘하는 일">문서 작성 · 코딩</td><td data-l="명령"><code>ollama run qwen3.8:27b</code></td></tr>
+          <tr><td data-l="내 램">32GB (대안)</td><td data-l="추천 모델">Gemma 4 26B</td><td data-l="받는 크기">16GB</td><td data-l="잘하는 일">이미지도 읽는 큰 모델</td><td data-l="명령"><code>ollama run gemma4:26b</code></td></tr>
+          <tr><td data-l="내 램">64GB 이상</td><td data-l="추천 모델">Qwen4 35B-A3B</td><td data-l="받는 크기">36GB</td><td data-l="잘하는 일">긴 작업 · 에이전트</td><td data-l="명령"><code>ollama run qwen4</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">받는 크기는 Ollama 공식 모델 페이지 기준(2026년 12월). 맥용 MLX 버전은 크기가 조금 달라요.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>4. 설치하고 실행</h2>
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h2>Ollama 설치</h2>
+        <p>맥·윈도우는 <a href="https://ollama.com/download">ollama.com/download</a>에서 설치 파일을 받아 실행하세요. 앱 창에서 모델을 골라 바로 대화할 수 있어요. 터미널이 편하면 아래 줄을 붙여 넣어도 돼요.</p>
+        <span class="tag">macOS · Linux</span>
+        <div class="cmd"><code>curl -fsSL https://ollama.com/install.sh | sh</code><button type="button">복사</button></div>
+        <span class="tag">Windows PowerShell</span>
+        <div class="cmd"><code>irm https://ollama.com/install.ps1 | iex</code><button type="button">복사</button></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h2>표에서 고른 모델 실행</h2>
+        <p>처음 한 번은 모델을 내려받고, 끝나면 그 자리에서 대화가 시작돼요. 예: 램 16GB</p>
+        <div class="cmd"><code>ollama run gemma4:12b</code><button type="button">복사</button></div>
+        <p>끝낼 때는 <code>/bye</code>. 다음부터는 같은 명령으로 바로 켜져요.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h2>인터넷 끄고도 써 보기</h2>
+        <p>모델을 받은 뒤엔 와이파이를 꺼도 돌아가요. 회사 문서를 넣어도 내 컴퓨터 밖으로 나가지 않아요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>막힐 때</h2>
+    <details><summary>너무 느려요</summary><p>램이 빠듯하면 디스크를 같이 써서 느려져요. 다른 앱을 닫거나 표에서 한 칸 작은 모델을 고르세요.</p></details>
+    <details><summary>그래픽카드가 없어요</summary><p>없어도 CPU로 돌아가요. 대신 답이 느리니 표에서 한 칸 작은 모델을 고르세요. 그래픽카드가 있으면 Ollama가 알아서 써요.</p></details>
+    <details><summary>ChatGPT만큼 똑똑해요?</summary><p>아니요. 요약·번역·초안은 충분하지만 어려운 추론이나 최신 정보는 유료 클라우드 모델이 앞서요. 민감한 문서나 반복 작업에 쓰기 좋아요.</p></details>
+    <details><summary>디스크는 얼마나 비워야 해요?</summary><p>받는 크기의 1.5배 정도 여유를 두세요. 쓰지 않는 모델은 <code>ollama rm 모델이름</code>으로 지워요.</p></details>
+    <details><summary>회사 일에 써도 돼요?</summary><p>모델마다 라이선스가 달라요. Qwen 계열은 Apache 2.0이고, 나머지는 각 Ollama 모델 페이지의 License 항목에서 상업적 사용 조건을 확인하세요.</p></details>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>매일 새 도구는 <a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></p>
+    <p class="muted">2026년 12월 6일 기준. <a href="https://ollama.com/library/qwen3.5">Ollama qwen3.5</a>, <a href="https://ollama.com/library/gemma4">gemma4</a>, <a href="https://ollama.com/library/qwen3.8">qwen3.8</a>, <a href="https://ollama.com/library/qwen4">qwen4</a> 페이지와 <a href="https://ollama.com/download">Ollama 내려받기</a>에서 확인했어요.</p>
+  </div>
+</footer>
+<script src="../copy.js"></script>
+</body>
+</html>
