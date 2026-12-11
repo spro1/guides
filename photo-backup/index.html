@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 컴퓨터에 사진 AI 정리, Immich · 아침 테크뉴스</title>
+<meta name="description" content="구글 포토 대신 무료 오픈소스 Immich로 내 컴퓨터에 사진 백업. Docker 설치, 폰 앱 연결, 얼굴·말 검색.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="아침 테크뉴스 가이드">
+<meta property="og:title" content="내 컴퓨터에 사진 AI 정리, Immich">
+<meta property="og:description" content="구글 포토 대신 무료 오픈소스 Immich로 내 컴퓨터에 사진 백업. Docker 설치, 폰 앱 연결, 얼굴·말 검색.">
+<meta property="og:url" content="https://guides.morningtech.dev/photo-backup/">
+<meta property="og:image" content="https://guides.morningtech.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://guides.morningtech.dev/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>.cmd.p code{white-space:pre-wrap;font:500 15px/1.6 "Noto Sans KR",sans-serif}.pl{margin:22px 0 4px;font-weight:700}</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <nav class="nav"><a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></nav>
+    <h1>내 컴퓨터에 사진 AI 정리, Immich</h1>
+    <p class="lede">Immich는 구글 포토처럼 쓰는 무료 오픈소스 사진 앱이에요. 사진은 내 컴퓨터에만 있고, 폰에서 찍는 대로 자동 백업돼요.</p>
+    <ul class="facts"><li>무료 오픈소스</li><li>얼굴 · 말로 검색</li><li>폰 자동 백업</li></ul>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>준비물</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>항목</th><th>기준</th></tr></thead>
+        <tbody>
+          <tr><td data-l="항목">램</td><td data-l="기준">최소 6GB, 권장 8GB</td></tr>
+          <tr><td data-l="항목">CPU</td><td data-l="기준">최소 2코어, 권장 4코어</td></tr>
+          <tr><td data-l="항목">프로그램</td><td data-l="기준">Docker (맥·윈도우는 Docker Desktop)</td></tr>
+          <tr><td data-l="항목">저장 공간</td><td data-l="기준">사진 용량 + 10~20% (썸네일)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">공식 문서는 리눅스를 권장해요. 맥·윈도우는 Docker Desktop으로 돌릴 수 있어요(윈도우는 WSL 2).</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>서버 설치 (15분)</h2>
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h2>Docker 설치</h2>
+        <p><a href="https://www.docker.com/products/docker-desktop/">Docker Desktop</a>을 설치하고 켜 두세요.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h2>폴더 만들고 파일 2개 받기</h2>
+        <div class="cmd"><code>mkdir ./immich-app
+cd ./immich-app</code><button type="button">복사</button></div>
+        <div class="cmd"><code>wget -O docker-compose.yml https://github.com/immich-app/immich/releases/latest/download/docker-compose.yml</code><button type="button">복사</button></div>
+        <div class="cmd"><code>wget -O .env https://github.com/immich-app/immich/releases/latest/download/example.env</code><button type="button">복사</button></div>
+        <p>wget이 없으면 브라우저로 두 파일을 받아 폴더에 넣고, <code>example.env</code> 이름을 <code>.env</code>로 바꾸세요.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h2>.env 확인</h2>
+        <p><code>UPLOAD_LOCATION</code>은 사진이 저장될 곳이에요. 큰 하드 경로로 바꿔도 돼요. <code>DB_PASSWORD</code>는 영문·숫자로 바꿔 두세요.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <div>
+        <h2>실행</h2>
+        <div class="cmd"><code>docker compose up -d</code><button type="button">복사</button></div>
+        <p>브라우저에서 <code>http://localhost:2283</code>을 열고 관리자 계정을 만들면 끝이에요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>폰 연결</h2>
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h2>앱 설치</h2>
+        <p>앱스토어·플레이스토어에서 Immich 앱을 설치해요.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h2>서버 주소 입력</h2>
+        <p>같은 와이파이에서 <code>http://내컴퓨터IP:2283</code>을 넣고 로그인해요. 컴퓨터 IP는 맥은 시스템 설정 → 네트워크, 윈도우는 <code>ipconfig</code>로 확인해요.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h2>백업 켜기</h2>
+        <p>앱에서 백업할 앨범을 고르고 백업을 켜면, 찍는 대로 올라가요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>AI 기능</h2>
+    <div class="how">
+      <div><b>얼굴</b>같은 사람끼리 자동으로 묶어요</div>
+      <div><b>말로 검색</b>‘바다’, ‘강아지’처럼 쳐서 찾기. 한글로 찾으려면 관리 설정 → 머신러닝 → 스마트 검색 모델을 다국어 모델(nllb·xlm 계열)로 바꾸세요. 기본 모델은 영어용이에요(<a href="https://docs.immich.app/features/smart-search">공식 문서</a>).</div>
+      <div><b>지도</b>찍은 장소별로 보기</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>꼭 지킬 것</h2>
+    <details><summary>백업의 백업</summary><p>컴퓨터 하드가 고장 나면 사진이 사라져요. 외장 하드에 정기적으로 한 번 더 복사하세요.</p></details>
+    <details><summary>컴퓨터를 꺼 두면?</summary><p>켜져 있을 때만 백업돼요. 밖에서 찍은 사진은 집에 와서 올라가요.</p></details>
+    <details><summary>밖에서도 보고 싶어요</summary><p>공유기 포트를 여는 건 보안상 권하지 않아요. Tailscale 같은 VPN을 쓰는 방법이 공식 문서에 있어요.</p></details>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>매일 새 도구는 <a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></p>
+    <p class="muted">2026년 12월 6일 기준. <a href="https://immich.app">immich.app</a>, <a href="https://docs.immich.app/install/requirements">Immich 요구 사항</a>, <a href="https://docs.immich.app/overview/quick-start">빠른 시작</a>에서 확인했어요.</p>
+  </div>
+</footer>
+<script src="../copy.js"></script>
+</body>
+</html>
