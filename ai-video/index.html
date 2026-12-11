@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그래픽카드 8GB로 AI 영상, WanGP · 아침 테크뉴스</title>
+<meta name="description" content="무료 앱 WanGP로 내 컴퓨터에서 AI 영상 만들기. 사양 확인, 윈도우 설치, 저사양 설정.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="아침 테크뉴스 가이드">
+<meta property="og:title" content="그래픽카드 8GB로 AI 영상, WanGP">
+<meta property="og:description" content="무료 앱 WanGP로 내 컴퓨터에서 AI 영상 만들기. 사양 확인, 윈도우 설치, 저사양 설정.">
+<meta property="og:url" content="https://guides.morningtech.dev/ai-video/">
+<meta property="og:image" content="https://guides.morningtech.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://guides.morningtech.dev/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>.cmd.p code{white-space:pre-wrap;font:500 15px/1.6 "Noto Sans KR",sans-serif}.pl{margin:22px 0 4px;font-weight:700}</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <nav class="nav"><a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></nav>
+    <h1>그래픽카드 8GB로 AI 영상, WanGP</h1>
+    <p class="lede">WanGP는 그래픽카드가 약한 컴퓨터를 위해 공개 AI 모델(영상·이미지·음악·음성·3D)을 한 앱에 모은 무료 프로그램이에요. 아래 내용은 2026년 12월 12일 기준 공식 README에서 확인했어요.</p>
+    <ul class="facts"><li>무료 · 내 컴퓨터</li><li>그래픽카드 4GB부터</li><li>윈도우 · 리눅스</li></ul>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>내 컴퓨터로 될까?</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>항목</th><th>공식 안내</th></tr></thead>
+        <tbody>
+          <tr><td data-l="항목">그래픽카드 메모리</td><td data-l="공식 안내">일부 모델은 4GB부터 (모델마다 다름)</td></tr>
+          <tr><td data-l="항목">램</td><td data-l="공식 안내">8GB부터</td></tr>
+          <tr><td data-l="항목">엔비디아</td><td data-l="공식 안내">GTX 10 시리즈, RTX 20 시리즈 이상</td></tr>
+          <tr><td data-l="항목">AMD</td><td data-l="공식 안내">RDNA 2 · 3 · 3.5 · 4</td></tr>
+          <tr><td data-l="항목">운영체제</td><td data-l="공식 안내">윈도우 · 리눅스 (맥은 공식 안내 없음)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">그래픽카드가 약할수록 만드는 데 오래 걸려요. 빠르기는 공식 수치가 없어서 적지 않았어요.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>윈도우 설치</h2>
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h2>내려받기</h2>
+        <p><a href="https://github.com/deepbeepmeep/WanGP">GitHub 페이지</a>에서 Code → Download ZIP으로 받아 압축을 풀어요. git을 쓰면 <code>git clone</code>도 돼요.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h2>설치</h2>
+        <p><code>scripts</code> 폴더의 <code>install.bat</code>을 더블클릭하고 <b>Auto Install</b>을 고르세요. 내 그래픽카드에 맞는 구성을 알아서 깔아요.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h2>실행</h2>
+        <p><code>scripts\run.bat</code>을 더블클릭해요. 브라우저가 자동으로 열리게 하려면 <code>scripts</code> 폴더에 <code>args.txt</code>를 만들고 아래 한 줄을 넣으세요.</p>
+        <div class="cmd"><code>--open-browser</code><button type="button">복사</button></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <div>
+        <h2>업데이트</h2>
+        <p>새 버전이 나오면 <code>scripts\update.bat</code>을 실행해요.</p>
+      </div>
+    </div>
+    <p class="muted">다른 방법: <a href="https://pinokio.computer">Pinokio</a> 앱을 깔고 커뮤니티 스크립트 <b>wan2gp</b>(AMD는 <b>wan2gp-amd</b>)를 설치해도 돼요. 공식이 아닌 커뮤니티 스크립트예요.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>리눅스 설치</h2>
+    <p><code>scripts</code> 폴더의 <code>.sh</code> 스크립트를 쓰거나, README의 수동 설치(conda, 파이썬 3.11)를 따르세요.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>저사양 설정</h2>
+    <div class="how">
+      <div><b>8GB</b>MiniMax H3 모델은 <b>Smart Inputs Chunker</b>로 1080p 영상 15초까지 (README 안내)</div>
+      <div><b>6GB</b>같은 H3 모델을 <b>Extreme Chunker</b>로 돌리면 약 5.9GB (README 안내)</div>
+      <div><b>4GB</b>README는 '일부 모델'이 4GB에서 된다고만 적어요. 작은 모델부터 시험해 보세요.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>자주 묻는 것</h2>
+    <details><summary>정말 무료예요?</summary><p>README에 '집이나 회사에서 무료로 쓸 수 있다'고 적혀 있어요. 자세한 조건은 저장소의 LICENSE.txt를 보세요. 안에 든 모델마다 라이선스가 따로 있을 수 있어요.</p></details>
+    <details><summary>맥에서 돼요?</summary><p>공식 안내가 없어요. 맥은 지원한다고 확인되지 않았어요.</p></details>
+    <details><summary>인터넷이 필요해요?</summary><p>처음 설치와 모델 내려받기에는 필요해요.</p></details>
+    <details><summary>만든 영상을 올려도 돼요?</summary><p>모델마다 이용 조건이 달라요. 쓰려는 모델의 라이선스를 확인하세요.</p></details>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>매일 새 도구는 <a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></p>
+    <p class="muted">2026년 12월 12일 기준. <a href="https://github.com/deepbeepmeep/WanGP">WanGP GitHub README</a> (별 1.3만, v21.10 · 2026-12-10)에서 확인했어요.</p>
+  </div>
+</footer>
+<script src="../copy.js"></script>
+</body>
+</html>
