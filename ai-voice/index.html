@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 AI 성우, VoiceStudio · 아침 테크뉴스</title>
+<meta name="description" content="내 컴퓨터에 까는 무료 AI 성우 VoiceStudio 설치, 상업 이용 가능한 모델로 바꾸기, 한국어 목소리 설명 예시.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="아침 테크뉴스 가이드">
+<meta property="og:title" content="무료 AI 성우, VoiceStudio">
+<meta property="og:description" content="내 컴퓨터에 까는 무료 AI 성우 VoiceStudio 설치, 상업 이용 가능한 모델로 바꾸기, 한국어 목소리 설명 예시.">
+<meta property="og:url" content="https://guides.morningtech.dev/ai-voice/">
+<meta property="og:image" content="https://guides.morningtech.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://guides.morningtech.dev/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>.cmd.p code{white-space:pre-wrap;font:500 15px/1.6 "Noto Sans KR",sans-serif}.pl{margin:22px 0 4px;font-weight:700}</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <nav class="nav"><a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></nav>
+    <h1>무료 AI 성우, VoiceStudio</h1>
+    <p class="lede">VoiceStudio는 글을 목소리로 읽고, 새 목소리를 만들고, 영상을 더빙하는 오픈소스 앱이에요. 계정 없이 내 컴퓨터에서 돌아가요. 릴스에 나온 목소리는 이 앱에서 고를 수 있는 VoxCPM2 모델로 만들었어요.</p>
+    <ul class="facts"><li>무료 · 계정 없음</li><li>한국어 지원</li><li>윈도우 · 맥 · 리눅스</li></ul>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>깔기 전에 확인</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>항목</th><th>공식 안내</th></tr></thead>
+        <tbody>
+          <tr><td data-l="항목">윈도우</td><td data-l="공식 안내">10 · 11 (x64)</td></tr>
+          <tr><td data-l="항목">맥</td><td data-l="공식 안내">애플 실리콘(M 시리즈), macOS 13.3 이상. 인텔 맥은 화면만 열리고 음성은 못 만들어요</td></tr>
+          <tr><td data-l="항목">저장 공간</td><td data-l="공식 안내">앱과 기본 모델 약 10GB, VoxCPM2 모델 5GB 추가</td></tr>
+          <tr><td data-l="항목">그래픽카드</td><td data-l="공식 안내">없어도 되지만 느려요. VoxCPM2는 그래픽 메모리 약 8GB를 써요</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">직접 재 본 시간: 그래픽카드 없는 4코어 서버에서 VoxCPM2로 54초 분량을 만드는 데 약 7분 걸렸어요. 컴퓨터마다 달라요.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>설치</h2>
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h2>내려받기</h2>
+        <p><a href="https://github.com/debpalash/VoiceStudio/releases/latest">공식 내려받기 페이지</a>에서 윈도우는 <code>win-x64.exe</code>, 맥은 <code>mac-arm64.dmg</code>로 끝나는 파일을 받아요.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h2>처음 열기</h2>
+        <p>0.6.3 버전 윈도우 설치 파일은 서명이 없어서 'Windows의 PC 보호' 창이 떠요. 위 공식 페이지에서 받은 파일이 맞는지 확인한 뒤 <b>추가 정보 → 실행</b>을 누르세요. 회사 컴퓨터라면 먼저 담당자에게 물어보세요.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h2>한국어로 바꾸기</h2>
+        <p>오른쪽 위 <b>지구본</b>을 누르고 Korean을 고르면 메뉴가 한국어로 바뀌어요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>수익 영상이라면 모델부터 바꾸기</h2>
+    <div class="check"><b>기본 모델은 비상업용이에요</b><br>처음 선택된 OmniVoice 모델은 CC BY-NC라서 광고·협찬·수익 창출 영상에는 쓰지 마세요. 앱이 무료인 것과 모델의 이용 조건은 별개예요.</div>
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h2>모델 화면 열기</h2>
+        <p><b>Settings → Models → TTS</b>로 들어가요. 모델마다 <b>Commercial OK</b>(상업 이용 가능)나 <b>Non-commercial</b>(비상업용) 표시가 있어요.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h2>VoxCPM2 설치</h2>
+        <p>VoxCPM2 줄에서 <b>Install</b>, 이어서 <b>Download</b>를 눌러요. 모델이 5GB라 시간이 걸려요.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h2>선택</h2>
+        <p>설치가 끝나면 같은 줄에서 VoxCPM2를 선택해요. 라이선스는 Apache 2.0이고 한국어를 지원해요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>내 목소리 만들기</h2>
+    <p><b>Voice → Design</b>에서 원하는 목소리를 글로 설명하고 대본을 넣으면 돼요. 마음에 들면 <b>Save</b>로 저장해 두고 계속 같은 목소리를 쓰세요.</p>
+    <p class="pl">릴스에 쓴 설명</p>
+    <div class="cmd p"><code>차분하고 또렷한 삼십 대 여성 아나운서 목소리, 밝고 자연스러운 말투, 조금 빠른 속도</code><button type="button">복사</button></div>
+    <p class="pl">제품 소개용 예시</p>
+    <div class="cmd p"><code>밝고 활기찬 이십 대 여성 목소리, 친근한 말투, 보통 속도</code><button type="button">복사</button></div>
+    <p class="pl">다큐멘터리용 예시</p>
+    <div class="cmd p"><code>낮고 묵직한 오십 대 남성 목소리, 차분한 다큐멘터리 해설 말투, 느린 속도</code><button type="button">복사</button></div>
+    <p class="pl">강의용 예시</p>
+    <div class="cmd p"><code>따뜻하고 신뢰감 있는 사십 대 남성 목소리, 또박또박 설명하는 강사 말투</code><button type="button">복사</button></div>
+    <p class="muted">같은 설명도 만들 때마다 조금씩 달라요. 두세 번 만들어 보고 고르세요. 첫 번째 외의 예시는 저희가 직접 만들어 보지 않았어요.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>한국어가 자연스러워지는 요령</h2>
+    <div class="how">
+      <div><b>숫자·영어</b>'AI'는 '에이아이', '30%'는 '삼십 퍼센트'처럼 소리 나는 대로 적기</div>
+      <div><b>문장</b>한 번에 한두 문장씩 만들고 이어 붙이기</div>
+      <div><b>확인</b>글자를 빼먹거나 바꿔 읽을 수 있으니 올리기 전에 끝까지 듣기</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>자주 묻는 것</h2>
+    <details><summary>남의 목소리를 복제해도 돼요?</summary><p>본인 목소리나 허락받은 목소리만 쓰세요. 두 모델 모두 사칭과 사기 목적의 사용을 금지해요.</p></details>
+    <details><summary>정말 무료예요?</summary><p>네. 데스크톱 앱은 오픈소스(AGPL-3.0)이고 계정이 필요 없어요. 여러 기기에서 쓰는 유료 Pro는 선택이에요.</p></details>
+    <details><summary>맥에서 '손상되었다'고 나와요</summary><p>공식 페이지에서 받은 파일이면 <a href="https://github.com/debpalash/VoiceStudio/blob/main/docs/install/macos.md#gatekeeper-quarantine">공식 해결 방법</a>을 따라 하세요.</p></details>
+    <details><summary>유료 서비스만큼 좋아요?</summary><p>목소리와 문장에 따라 달라요. 쓰려는 대본으로 짧게 비교해 보고 정하세요.</p></details>
+    <details><summary>AI 목소리라고 밝혀야 해요?</summary><p>VoxCPM 개발팀은 AI로 만든 콘텐츠임을 표시하라고 권해요. 인스타그램에도 'AI 정보' 라벨이 있어요.</p></details>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>매일 새 도구는 <a href="https://www.instagram.com/morning.tech.kr/">@morning.tech.kr</a></p>
+    <p class="muted">2026년 12월 27일 기준. <a href="https://github.com/debpalash/VoiceStudio">VoiceStudio 공식 저장소</a>(v0.6.3), <a href="https://github.com/OpenBMB/VoxCPM">VoxCPM 공식 저장소</a>, <a href="https://huggingface.co/k2-fsa/OmniVoice">OmniVoice 모델 카드</a>에서 확인했어요.</p>
+  </div>
+</footer>
+<script src="../copy.js"></script>
+</body>
+</html>
